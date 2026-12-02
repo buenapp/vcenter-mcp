@@ -23,6 +23,7 @@ jobs:
 
       - name: Create release
         run: |
+          set -e
           VERSION="${{ github.ref_name }}"
           BODY="Release ${VERSION} of vCenter MCP Server.
 
@@ -32,15 +33,19 @@ jobs:
           chmod +x vcenter-mcp.phar
           \`\`\`"
 
-          # Create release via API
-          RELEASE_ID=$(curl -s -X POST \
+          # Create release via API; fail loudly on auth/API errors
+          RELEASE_ID=$(curl -sf -X POST \
             -H "Authorization: token ${FORGE_TOKEN}" \
             -H "Content-Type: application/json" \
             -d "{\"tag_name\":\"${VERSION}\",\"name\":\"${VERSION}\",\"body\":$(echo "$BODY" | jq -Rs .)}" \
             "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/releases" | jq -r '.id')
+          if ! echo "$RELEASE_ID" | grep -Eq '^[0-9]+$'; then
+            echo "Release creation failed (got id: '$RELEASE_ID'). Check the FORGE_TOKEN secret." >&2
+            exit 1
+          fi
 
           # Upload PHAR as release asset
-          curl -s -X POST \
+          curl -sf -X POST \
             -H "Authorization: token ${FORGE_TOKEN}" \
             -H "Content-Type: application/octet-stream" \
             --data-binary @vcenter-mcp.phar \
