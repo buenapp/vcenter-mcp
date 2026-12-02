@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Re-vendored `EnchiladaCurl` and `EnchiladaHTTP` from Extras master (Extras#63): `curl_close()` calls dropped. The function is deprecated in PHP 8.5 and has had no effect since PHP 8.0; handles are freed when the last reference goes. Removes the per-request deprecation notices on stderr under PHP 8.5.
+- Re-vendored `system/bootstrap.inc.php` from EnchiladaFramework master (Framework#12): the component loader skips `settings-*.inc.php` overrides, which `settings.inc.php` loads itself. Closes the pre-existing `VendoredLibraryLayoutTest` byte-identity failure.
+
 ## [0.6.1] - 2026-10-22
 
 ### Fixed

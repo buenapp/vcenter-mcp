@@ -222,8 +222,6 @@ class EnchiladaHTTP {
 			echo PHP_EOL;
 		}
 
-		curl_close($ch);
-
 		if ($format == 'json') {
 			return $result ? json_decode($result, true) : false;
 		} else {

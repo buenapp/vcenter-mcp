@@ -39,7 +39,8 @@ $component_loader = function() {
 	$dir = dir($incDir);
 	if (!$dir) return $components;
 	while (false !== ($entry = $dir->read())) {
-		if ($entry === 'settings.inc.php' || $entry === 'bootstrap.inc.php') continue;
+		// settings-*.inc.php overrides are loaded by settings.inc.php itself
+		if ($entry === 'settings.inc.php' || $entry === 'bootstrap.inc.php' || str_starts_with($entry, 'settings-')) continue;
 		$file = $incDir . DIRECTORY_SEPARATOR . $entry;
 		if (is_file($file) && substr($entry, -strlen('.inc.php')) === '.inc.php') {
 			$components[] = $file;

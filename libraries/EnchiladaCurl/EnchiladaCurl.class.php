@@ -592,13 +592,14 @@ abstract class EnchiladaCurl {
 	}
 
 	/**
-	 * Release an easy handle. On PHP 8 the handle and the callbacks
-	 * holding its transfer state are freed once the last reference goes.
+	 * Mark the end of an easy handle's use. It does nothing: the handle
+	 * and the callbacks holding its transfer state are freed once the
+	 * caller drops its last reference (curl_close() has had no effect
+	 * since PHP 8.0 and is deprecated in 8.5).
 	 *
 	 * @param CurlHandle $handle
 	 */
 	final protected static function releaseHandle($handle): void {
-		curl_close($handle);
 	}
 
 	/**
